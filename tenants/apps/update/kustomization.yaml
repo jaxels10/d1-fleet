@@ -1,0 +1,12 @@
+# Update automation for the apps tenant. Referenced by staging clusters only.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - rbac.yaml
+  - sync.yaml
+  - automation.yaml
+labels:
+  - pairs:
+      toolkit.fluxcd.io/tenant: apps
+      toolkit.fluxcd.io/role: automation

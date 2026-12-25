@@ -1,0 +1,18 @@
+# Image update automation runs on staging only; production is promoted through Git.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-update
+  namespace: flux-system
+spec:
+  serviceAccountName: kustomize-controller
+  interval: 1h
+  retryInterval: 2m
+  timeout: 5m
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./tenants/apps/update
+  dependsOn:
+    - name: infra-tenant

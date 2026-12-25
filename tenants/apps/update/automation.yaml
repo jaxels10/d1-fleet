@@ -1,0 +1,29 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: flux-apps
+  namespace: apps-update
+spec:
+  interval: 30m
+  sourceRef:
+    kind: GitRepository
+    name: flux-apps
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        name: flux-bot
+        email: flux-bot@d1.local
+      messageTemplate: |
+        chore: automated podinfo chart update
+
+        {{ range .Changed.Changes }}
+        - {{ .OldValue }} -> {{ .NewValue }}
+        {{ end }}
+    push:
+      branch: main
+  update:
+    strategy: Setters
+    path: ./components
