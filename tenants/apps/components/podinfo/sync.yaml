@@ -11,8 +11,6 @@ spec:
   url: https://github.com/jaxels10/d1-apps
   ref:
     branch: ${GIT_BRANCH}
-  secretRef:
-    name: flux-apps
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization

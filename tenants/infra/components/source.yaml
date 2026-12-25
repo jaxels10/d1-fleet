@@ -8,5 +8,3 @@ spec:
   url: https://github.com/jaxels10/d1-infra
   ref:
     branch: ${GIT_BRANCH}
-  secretRef:
-    name: flux-infra
