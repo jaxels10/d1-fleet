@@ -4,7 +4,7 @@ metadata:
   name: flux-infra
   namespace: flux-system
 spec:
-  interval: 1h
+  interval: 20s
   url: https://github.com/jaxels10/d1-infra
   ref:
     branch: ${GIT_BRANCH}

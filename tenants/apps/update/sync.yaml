@@ -6,7 +6,7 @@ metadata:
   name: flux-apps
   namespace: apps-update
 spec:
-  interval: 1h
+  interval: 20s
   url: ssh://git@github.com/jaxels10/d1-apps
   ref:
     branch: main
@@ -20,8 +20,8 @@ metadata:
   namespace: apps-update
 spec:
   serviceAccountName: flux-apps
-  interval: 1h
-  retryInterval: 2m
+  interval: 20s
+  retryInterval: 20s
   timeout: 5m
   prune: true
   sourceRef:

@@ -34,3 +34,18 @@ patches:
   target:
     kind: Kustomization
     name: "flux-system"
+# Fast reconciliation: poll Git every 20s and recheck dependencies every 5s.
+- patch: |
+    - op: replace
+      path: /spec/interval
+      value: 20s
+  target:
+    kind: "(GitRepository|Kustomization)"
+    name: "flux-system"
+- patch: |
+    - op: add
+      path: /spec/template/spec/containers/0/args/-
+      value: --requeue-dependency=5s
+  target:
+    kind: Deployment
+    name: "(kustomize-controller|helm-controller)"
